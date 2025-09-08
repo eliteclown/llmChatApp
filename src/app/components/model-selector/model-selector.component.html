@@ -1,0 +1,27 @@
+<div class="model-selector">
+  <div class="model-grid">
+    <div 
+      *ngFor="let model of availableModels" 
+      class="model-card card"
+      [class.selected]="(selectedModels$ | async)?.includes(model.id)"
+      (click)="toggleModelSelection(model.id)"
+    >
+      <div class="model-name">{{ model.name.toLowerCase() }}</div>
+      <div class="model-description">{{ model.description }}</div>
+      <div class="selection-indicator" *ngIf="(selectedModels$ | async)?.includes(model.id)">
+        <span class="checkmark">✓</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="compare-section">
+    <button 
+      class="btn btn-outline compare-btn"
+      (click)="toggleCompareMode()"
+      [class.active]="isCompareMode$ | async"
+    >
+      <span class="compare-text">compare</span>
+      <span class="compare-subtext">models</span>
+    </button>
+  </div>
+</div>

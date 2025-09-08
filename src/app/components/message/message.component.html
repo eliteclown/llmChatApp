@@ -1,0 +1,13 @@
+<div class="message" [class.user-message]="message.isUser" [class.ai-message]="!message.isUser">
+  <div class="message-content">
+    <div class="message-header" *ngIf="!message.isUser">
+      <div class="model-name">{{ getModelDisplayName(message.model || '') }}</div>
+      <div class="timestamp">{{ formatTime(message.timestamp) }}</div>
+    </div>
+    <div class="message-header" *ngIf="message.isUser">
+      <div class="user-label">You</div>
+      <div class="timestamp">{{ formatTime(message.timestamp) }}</div>
+    </div>
+    <div class="message-text">{{ message.content }}</div>
+  </div>
+</div>

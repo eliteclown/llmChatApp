@@ -1,0 +1,84 @@
+<div class="chat-container">
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="header-left">
+      <h1 class="app-title">LLM Chat</h1>
+      <div class="selected-models" *ngIf="(selectedModels$ | async)?.length">
+        <span class="model-tag" *ngFor="let modelId of (selectedModels$ | async)">
+          {{ modelId }}
+        </span>
+      </div>
+    </div>
+    <div class="header-controls">
+      <button class="btn btn-outline" (click)="clearChat()" title="Clear Chat">
+        <span>🗑️</span>
+      </button>
+      <button class="btn btn-outline" (click)="toggleTheme()" title="Toggle Theme">
+        <span *ngIf="!(isDarkMode$ | async)">🌙</span>
+        <span *ngIf="isDarkMode$ | async">☀️</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    <!-- Left Side: Prompt Input and Model Selector -->
+    <div class="input-panel">
+      <!-- Prompt Input -->
+      <div class="prompt-section">
+        <div class="prompt-container">
+          <textarea 
+            #messageInput
+            class="prompt-input input"
+            [(ngModel)]="currentMessage"
+            (keydown)="onKeyPress($event)"
+            placeholder="Enter Your Prompt"
+            rows="1"
+            [style.min-height.px]="60"
+          ></textarea>
+          <button 
+            class="send-button btn btn-primary"
+            (click)="sendMessage()"
+            [disabled]="!currentMessage.trim() || !(selectedModels$ | async)?.length"
+          >
+            Send
+          </button>
+        </div>
+      </div>
+
+      <!-- Model Selector -->
+      <div class="model-selector-section">
+        <app-model-selector></app-model-selector>
+      </div>
+    </div>
+
+    <!-- Right Side: Chat Box -->
+    <div class="chat-panel">
+      <div class="chat-box">
+        <div class="chat-header-small">
+          <h3>Conversation</h3>
+          <button class="btn btn-outline btn-sm" (click)="clearChat()" title="Clear Chat">
+            🗑️
+          </button>
+        </div>
+        
+        <!-- Messages -->
+        <div class="messages-section" *ngIf="(messages$ | async)?.length">
+          <div class="messages-container" #messagesContainer>
+            <app-message 
+              *ngFor="let message of (messages$ | async)" 
+              [message]="message"
+            ></app-message>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" *ngIf="!(messages$ | async)?.length">
+          <div class="empty-icon">💬</div>
+          <h4>Start a conversation</h4>
+          <p>Select a model and type your message to begin chatting.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
